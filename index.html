@@ -28,7 +28,7 @@
   </script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"></noscript>
-<link rel="preload" as="image" href="assets/v2/hero-bg.webp"><link rel="preload" as="image" href="assets/v2/hero-fg.webp">
+<link rel="preload" as="image" href="assets/v2/hero-bg.webp" imagesrcset="assets/v2/hero-bg-1400.webp 1400w, assets/v2/hero-bg.webp 1920w" imagesizes="(max-width:700px) 96vh, max(100vw,133.34vh)" fetchpriority="high"><link rel="preload" as="image" href="assets/v2/hero-fg.webp" imagesrcset="assets/v2/hero-fg-1400.webp 1400w, assets/v2/hero-fg.webp 1920w" imagesizes="(max-width:700px) 96vh, max(100vw,133.34vh)" fetchpriority="high">
 <script>document.documentElement.className="js"</script>
 <style>@font-face{font-family: "Montserrat Fallback";src: local("Arial"), local("Helvetica");size-adjust: 112%;ascent-override: 86.6%;descent-override: 22.3%;line-gap-override: 0%;}:root{--ink:#0c1824;--navy:#112a42;--blue:#1f76b0;--blue-d:#1b6a9f;--sky:#8ccbf0;--paper:#fbf9f6;--sand:#f1ece4;--text:#33404d;--muted:#6c7784;--wa:#25d366;--font:"Montserrat","Montserrat Fallback",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
@@ -177,6 +177,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .ba-btns{grid-column:3;grid-row:1;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .ba-btns button{font:700 11.5px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;padding:18px 26px;width:170px;border-radius:40px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:.35s}
 .ba-btns button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.big::before,.c-num::before{content:attr(data-t)}
 .big{position:absolute;z-index:-1;font:800 24vw/1 var(--font);text-transform:uppercase;letter-spacing:-.05em;color:#fff;white-space:nowrap;left:50%;pointer-events:none}
 .big-a{top:7vh;transform:translateX(calc(-50% - var(--p,0)*40vw));opacity:calc(1 - var(--p,0)*1.4)}
 .big-b{bottom:1vh;transform:translateX(calc(-50% + (1 - var(--p,0))*40vw));opacity:calc(var(--p,0)*1.5 - .35)}
@@ -212,14 +213,14 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .c-num{font:800 clamp(90px,13vw,190px)/.8 var(--font);letter-spacing:-.06em;opacity:.13;position:absolute;right:clamp(24px,3.4vw,48px);bottom:clamp(24px,3.4vw,44px)}
 .c-txt{margin-top:96px;position:relative;z-index:2}
 .c-txt b{display:block;font:700 11px/1 var(--font);letter-spacing:.32em;text-transform:uppercase;margin-bottom:16px;color:var(--blue)}
-.c3 .c-txt b,.c4 .c-txt b{color:#d9efff}.c2 .c-txt b{color:var(--navy)}
+.c1 .c-txt b{color:#1a6698}.c3 .c-txt b{color:#fff}.c4 .c-txt b{color:#d9efff}.c2 .c-txt b{color:var(--navy)}
 .c-txt h3{font:700 clamp(25px,2.9vw,42px)/1.15 var(--font);letter-spacing:-.02em;margin-bottom:12px}
-.c-txt p{font-size:16.5px;max-width:28em;opacity:.85}
+.c-txt p{font-size:16.5px;max-width:28em;opacity:.85}.c3 .c-txt p{opacity:1}
 .c-ico{position:absolute;left:clamp(28px,4vw,56px);top:clamp(28px,4vw,56px)}
 .c-ico svg{width:60px;height:60px;fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .weeks{text-align:center;padding:clamp(100px,13vw,190px) 0}
 .weeks p{font:800 clamp(34px,6.4vw,96px)/1.1 var(--font);letter-spacing:-.035em;max-width:11em;margin:0 auto;text-wrap:balance}
-.js .weeks .w{opacity:.14;transition:opacity .4s,color .4s}.js .weeks .w.lit{opacity:1}
+.js .weeks .w{opacity:.48;transition:opacity .4s,color .4s}.js .weeks .w.lit{opacity:1}
 .weeks .w:nth-child(n+5){color:var(--sky)}
 .ticks{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;max-width:760px;margin:60px auto 0}
 .ticks i{height:12px;border-radius:10px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
@@ -236,7 +237,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s}.video iframe.ready{opacity:1}.fb-shield{position:absolute;z-index:3}.fb-shield-top{top:0;left:0;right:0;height:16%}.fb-shield-corner{right:0;bottom:0;width:13%;height:12%}
 .mark{display:block;font:800 130px/.7 var(--font);color:var(--blue);height:70px}
 .quote p{font:600 clamp(19px,2vw,31px)/1.55 var(--font);letter-spacing:-.012em}
-.js .quote .w{opacity:.13;transition:opacity .35s}.js .quote .w.lit{opacity:1}
+.js .quote .w{opacity:.6;transition:opacity .35s}.js .quote .w.lit{opacity:1}
 .quote footer,.rv footer{display:flex;align-items:center;gap:14px;margin-top:28px}
 .av{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px/1 var(--font);flex:none}
 .stars{color:var(--blue);letter-spacing:4px;font-size:16px}.quote footer .stars{margin-left:auto}
@@ -361,6 +362,8 @@ h2{font-size:clamp(30px,4.2vw,62px)}
  .end-txt{padding-bottom:70px}.end-txt h2{font-size:29px}.end-txt p{font-size:15px}
  .float{right:14px;bottom:14px;height:56px;min-width:56px;padding:0 15.5px}
 }
+.doors picture{display:contents}
+@media (max-width:700px) and (max-resolution:1.9dppx){.face.old{background-image:url("assets/cocina4-m.webp")}.face.new{background-image:url("assets/cocina3-m.webp")}}
 @media (hover:none){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){
  .pro{height:auto}.pro .stick{position:static;height:auto;padding:90px 0}.tl::after{display:none}
@@ -373,10 +376,10 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 <body>
 <div class="intro" aria-hidden="true">
   <div class="door door-l"><span></span></div><div class="door door-r"><span></span></div>
-  <img src="assets/logo-servicloset-azul.webp" alt="">
+  <img src="assets/logo-servicloset-azul-480.webp" alt="" width="480" height="159">
 </div>
 <div class="progress" aria-hidden="true"></div>
-<header class="tab"><a href="#inicio" aria-label="Servicloset &amp; Home, diseño de cocinas y closets"><img src="assets/logo-servicloset-azul.webp" alt="Servicloset &amp; Home" width="560" height="186"></a></header>
+<header class="tab"><a href="#inicio" aria-label="Servicloset &amp; Home, diseño de cocinas y closets"><img src="assets/logo-servicloset-azul-480.webp" alt="Servicloset &amp; Home" width="480" height="159"></a></header>
 
 <main id="inicio">
 <section class="hero pin" data-pin aria-labelledby="hero-title">
@@ -384,9 +387,9 @@ h2{font-size:clamp(30px,4.2vw,62px)}
   <div class="stick">
     <div class="cam">
       <div class="stage">
-        <img class="l-bg" src="assets/v2/hero-bg.webp" alt="Cocina integral de Servicloset con isla, gabinetes oscuros y madera" fetchpriority="high">
+        <img class="l-bg" src="assets/v2/hero-bg.webp" srcset="assets/v2/hero-bg-1400.webp 1400w, assets/v2/hero-bg.webp 1920w" sizes="(max-width:700px) 96vh, max(100vw,133.34vh)" alt="Cocina integral de Servicloset con isla, gabinetes oscuros y madera" fetchpriority="high">
         <p class="word" aria-hidden="true"><span class="word-b">Fabricamos tu</span><span class="word-a"><i style="--n:0">C</i><i style="--n:1">o</i><i style="--n:2">c</i><i style="--n:3">i</i><i style="--n:4">n</i><i style="--n:5">a</i></span></p>
-        <img class="l-fg" src="assets/v2/hero-fg.webp" alt="" fetchpriority="high">
+        <img class="l-fg" src="assets/v2/hero-fg.webp" srcset="assets/v2/hero-fg-1400.webp 1400w, assets/v2/hero-fg.webp 1920w" sizes="(max-width:700px) 96vh, max(100vw,133.34vh)" alt="" fetchpriority="high">
       </div>
       <div class="stage stage-top" aria-hidden="true">
         <p class="word2"><span class="w2-a">A la</span><span class="w2-m"><i style="--n:0">M</i><i style="--n:1">e</i><i style="--n:2">d</i><i style="--n:3">i</i><i style="--n:4">d</i><i style="--n:5">a</i></span></p>
@@ -410,13 +413,13 @@ h2{font-size:clamp(30px,4.2vw,62px)}
     <div class="d3-head"><h2 id="design-title">Mírala en 3D antes de <em>fabricarla</em></h2>
       <p>Te preparamos el diseño de tu cocina. Ahí eliges colores, materiales y hacemos los cambios que necesites antes de empezar.</p></div>
     <div class="screen-wrap"><div class="screen">
-      <img class="s-render" src="assets/render-o.webp" alt="Diseño 3D de una cocina con isla, gabinetes oscuros y acabados de madera" loading="lazy">
+      <img class="s-render" src="assets/render-o.webp" srcset="assets/render-s.webp 800w, assets/render-o.webp 1100w" sizes="(max-width:700px) 92vw, 70vw" alt="Diseño 3D de una cocina con isla, gabinetes oscuros y acabados de madera" loading="lazy">
       <img class="s-real" src="assets/asi-quedo-0-o.webp" alt="Así quedó la cocina fabricada por Servicloset" loading="lazy">
       <span class="beam" aria-hidden="true"></span>
       <span class="tag t-a">El diseño</span><span class="tag t-b">Así quedó</span>
       <input type="range" min="0" max="100" value="0" aria-label="Desliza para comparar El diseño y Así quedó">
     </div></div>
-    <div class="d3-foot"><div class="fan"><button type="button" class="th on" style="--k:-2" data-src="assets/asi-quedo-0-o.webp" aria-label="Así quedó, foto 1 de 5"><img src="assets/asi-quedo-0-s.webp" alt="" loading="lazy"></button><button type="button" class="th" style="--k:-1" data-src="assets/asi-quedo-1-o.webp" aria-label="Así quedó, foto 2 de 5"><img src="assets/asi-quedo-1-s.webp" alt="" loading="lazy"></button><button type="button" class="th" style="--k:0" data-src="assets/asi-quedo-2-o.webp" aria-label="Así quedó, foto 3 de 5"><img src="assets/asi-quedo-2-s.webp" alt="" loading="lazy"></button><button type="button" class="th" style="--k:1" data-src="assets/asi-quedo-3-o.webp" aria-label="Así quedó, foto 4 de 5"><img src="assets/asi-quedo-3-s.webp" alt="" loading="lazy"></button><button type="button" class="th" style="--k:2" data-src="assets/asi-quedo-4-o.webp" aria-label="Así quedó, foto 5 de 5"><img src="assets/asi-quedo-4-s.webp" alt="" loading="lazy"></button></div><a class="btn btn-wa" href="https://wa.me/528111742691?text=Hola%2C%20quiero%20cotizar%20mi%20cocina." target="_blank" rel="noopener" data-magnet ><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.55 4.11 1.59 5.9L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.31h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.43-8.33ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.77 9.77 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.81-9.8a9.74 9.74 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.4 9.81-9.71 9.81Zm5.38-7.35c-.29-.15-1.71-.84-1.98-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.56c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.27-.2-.56-.34Z"/></svg><span>Agenda tu visita por WhatsApp</span></a></div>
+    <div class="d3-foot"><div class="fan"><button type="button" class="th on" style="--k:-2" data-src="assets/asi-quedo-0-o.webp" aria-label="Así quedó, foto 1 de 5"><img src="assets/asi-quedo-0-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:-1" data-src="assets/asi-quedo-1-o.webp" aria-label="Así quedó, foto 2 de 5"><img src="assets/asi-quedo-1-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:0" data-src="assets/asi-quedo-2-o.webp" aria-label="Así quedó, foto 3 de 5"><img src="assets/asi-quedo-2-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:1" data-src="assets/asi-quedo-3-o.webp" aria-label="Así quedó, foto 4 de 5"><img src="assets/asi-quedo-3-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:2" data-src="assets/asi-quedo-4-o.webp" aria-label="Así quedó, foto 5 de 5"><img src="assets/asi-quedo-4-t.webp" alt="" width="320" height="180" loading="lazy"></button></div><a class="btn btn-wa" href="https://wa.me/528111742691?text=Hola%2C%20quiero%20cotizar%20mi%20cocina." target="_blank" rel="noopener" data-magnet ><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.55 4.11 1.59 5.9L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.31h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.43-8.33ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.77 9.77 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.81-9.8a9.74 9.74 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.4 9.81-9.71 9.81Zm5.38-7.35c-.29-.15-1.71-.84-1.98-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.56c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.27-.2-.56-.34Z"/></svg><span>Agenda tu visita por WhatsApp</span></a></div>
   </div>
 </section>
 
@@ -431,9 +434,9 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 
 <section class="ba pin" id="antes-despues" data-pin aria-labelledby="ba-title">
   <div class="stick">
-    <p class="big big-a" aria-hidden="true">Antes</p><p class="big big-b" aria-hidden="true">Después</p>
+    <p class="big big-a" aria-hidden="true" data-t="Antes"></p><p class="big big-b" aria-hidden="true" data-t="Después"></p>
     <div class="ba-head"><h2 id="ba-title">De cocina vieja a <em>cocina nueva</em></h2></div>
-    <div class="doors" role="img" aria-label="Antes: cocina con gabinetes blancos y piso de loseta café. Después: cocina en U con gabinetes grises, repisas iluminadas y cubierta blanca"><div class="slat" style="--i:0"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:1"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:2"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:3"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:4"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:5"><span class="face old"></span><span class="face new"></span></div><img class="rest ra" src="assets/cocina4-o.webp" alt=""><img class="rest rb" src="assets/cocina3-o.webp" alt=""></div>
+    <div class="doors" role="img" aria-label="Antes: cocina con gabinetes blancos y piso de loseta café. Después: cocina en U con gabinetes grises, repisas iluminadas y cubierta blanca"><div class="slat" style="--i:0"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:1"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:2"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:3"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:4"><span class="face old"></span><span class="face new"></span></div><div class="slat" style="--i:5"><span class="face old"></span><span class="face new"></span></div><picture><source media="(max-width:700px) and (max-resolution:1.9dppx)" srcset="assets/cocina4-m.webp"><img class="rest ra" src="assets/cocina4-o.webp" alt="" loading="lazy"></picture><picture><source media="(max-width:700px) and (max-resolution:1.9dppx)" srcset="assets/cocina3-m.webp"><img class="rest rb" src="assets/cocina3-o.webp" alt="" loading="lazy"></picture></div>
     <div class="ba-btns"><button type="button" data-go="0" class="on">Antes</button><button type="button" data-go="1">Después</button></div>
   </div>
 </section>
@@ -461,19 +464,19 @@ h2{font-size:clamp(30px,4.2vw,62px)}
   <div class="how-grid">
     <div class="how-head"><h2 id="process-title">Cómo <em>trabajamos</em></h2><div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><b>01</b></div></div>
     <ol class="stack"><li class="card c0" style="--i:0"><div class="card-in">
-  <span class="c-num" aria-hidden="true">01</span>
+  <span class="c-num" aria-hidden="true" data-t="01"></span>
   <div class="c-txt"><b>Paso 01</b><h3>Contacto</h3><p>Nos escribes por WhatsApp.</p></div>
   <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg></span></div></li><li class="card c1" style="--i:1"><div class="card-in">
-  <span class="c-num" aria-hidden="true">02</span>
+  <span class="c-num" aria-hidden="true" data-t="02"></span>
   <div class="c-txt"><b>Paso 02</b><h3>Visita</h3><p>Visita a domicilio para tomar medidas, o visita al showroom.</p></div>
   <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5"/></svg></span></div></li><li class="card c2" style="--i:2"><div class="card-in">
-  <span class="c-num" aria-hidden="true">03</span>
+  <span class="c-num" aria-hidden="true" data-t="03"></span>
   <div class="c-txt"><b>Paso 03</b><h3>Diseño 3D</h3><p>Diseño 3D y cotización con materiales definidos.</p></div>
   <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg></span></div></li><li class="card c3" style="--i:3"><div class="card-in">
-  <span class="c-num" aria-hidden="true">04</span>
+  <span class="c-num" aria-hidden="true" data-t="04"></span>
   <div class="c-txt"><b>Paso 04</b><h3>Fabricación</h3><p>Fabricación en nuestro taller.</p></div>
   <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></svg></span></div></li><li class="card c4" style="--i:4"><div class="card-in">
-  <span class="c-num" aria-hidden="true">05</span>
+  <span class="c-num" aria-hidden="true" data-t="05"></span>
   <div class="c-txt"><b>Paso 05</b><h3>Instalación</h3><p>Instalación en tu casa.</p></div>
   <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span></div></li></ol>
   </div>
@@ -512,7 +515,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 </section>
 </main>
 
-<footer class="ft"><img src="assets/logo-servicloset-azul.webp" alt="Servicloset &amp; Home" loading="lazy"><p>© 2026 Servicloset &amp; Home. Todos los derechos reservados.</p></footer>
+<footer class="ft"><img src="assets/logo-servicloset-azul-480.webp" alt="Servicloset &amp; Home" width="480" height="159" loading="lazy"><p>© 2026 Servicloset &amp; Home. Todos los derechos reservados.</p></footer>
 <a class="float off" href="https://wa.me/528111742691?text=Hola%2C%20quiero%20cotizar%20mi%20cocina." target="_blank" rel="noopener" aria-label="Enviar mensaje por WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.55 4.11 1.59 5.9L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.31h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.43-8.33ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.77 9.77 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.81-9.8a9.74 9.74 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.4 9.81-9.71 9.81Zm5.38-7.35c-.29-.15-1.71-.84-1.98-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.56c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.27-.2-.56-.34Z"/></svg><span>Agenda tu visita por WhatsApp</span></a>
 <div class="cursor" aria-hidden="true">+</div>
 <dialog class="lb" aria-label="Foto ampliada"><div class="lb-bg" aria-hidden="true"></div><p class="lb-n" aria-live="polite"></p><figure class="lb-stage"><img alt=""></figure><div class="lb-th"></div><button class="x" type="button" aria-label="Cerrar">×</button><button class="pv" type="button" aria-label="Foto anterior">‹</button><button class="nx" type="button" aria-label="Foto siguiente">›</button></dialog>
