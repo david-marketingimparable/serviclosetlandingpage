@@ -145,7 +145,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .pro h2{position:relative;z-index:5;text-align:center;font-size:min(clamp(30px,4.2vw,62px),8.4vh);color:color-mix(in srgb,var(--ink) calc(var(--k)*100%),#fff);transform:translate3d(0,calc(var(--dy,0px)*(1 - var(--e,1))),0) scale(calc(1 + (1 - var(--e,1))*var(--grow,.32)));text-shadow:0 2px 6px rgba(5,14,24,calc((1 - var(--k))*.55)),0 6px 30px rgba(5,14,24,calc((1 - var(--k))*.85)),0 0 14px rgba(251,249,246,var(--k)),0 0 26px rgba(251,249,246,var(--k))}
 .mos{position:relative;display:flex;align-items:flex-start;gap:var(--g);--g:14px}
 .mos-d{width:min(1280px,calc(100% - 64px),calc((100vh - 190px)*2.359));width:min(1280px,calc(100% - 64px),calc((100svh - 190px)*2.359))}
-.mos-m{display:none}
+.pm{display:none}
 .col{display:flex;flex-direction:column;gap:var(--g);flex-basis:0;min-width:0}
 .tl{position:relative;margin:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--sand);box-shadow:0 30px 46px -30px rgba(12,24,36,.65);transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--k,1));opacity:var(--a,1);transition:filter .45s,box-shadow .45s}
 .tl img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
@@ -313,11 +313,23 @@ h2{font-size:clamp(30px,4.2vw,62px)}
  .ba-head,.doors,.ba-btns{grid-column:1}.ba-head{grid-row:1;text-align:center}.doors{grid-row:2;height:auto;width:min(100%,56svh*.8);align-self:center}.ba-btns{grid-row:3;flex-direction:row}
 }
 @media (max-width:700px){
- .pro{height:250vh}
- .pro .stick{gap:18px;padding:76px 0 62px}
- .pro h2{font-size:29px;--grow:.14}
- .mos{--g:8px}.mos-d{display:none}.mos-m{display:flex;width:min(calc(100% - 28px),calc((100vh - 232px)*.5695));width:min(calc(100% - 28px),calc((100svh - 232px)*.5695))}
- .tl{border-radius:9px}
+ /* proyectos en celular: la foto de entrada se encoge y las demas llegan en parallax (solo transform y opacidad) */
+ .pro{height:300vh;background:var(--ink)}
+ .pro .stick{display:block;height:100vh;height:100lvh;padding:0;background:radial-gradient(ellipse at 50% 34%,#17405f,var(--ink) 74%)}
+ .pro h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .mos-d,.pro .amb,.pro .morph,.pro.zoom .amb,.pro.zoom .morph{display:none}
+ .pm{display:block;position:absolute;inset:0}
+ .pm-mos{--g:8px;position:absolute;left:0;right:0;top:134px;margin:0 auto;width:min(calc(100% - 28px),calc((100vh - 176px)*.5695 + 8px));width:min(calc(100% - 28px),calc((100svh - 176px)*.5695 + 8px));pointer-events:none}
+ .pm.ready .pm-mos{pointer-events:auto}
+ .pm .tl{border-radius:10px;box-shadow:0 18px 30px -18px rgba(0,0,0,.85);transform:translate3d(var(--x,0px),var(--y,0px),0) rotate(var(--rz,0deg)) scale(var(--k,1));opacity:var(--a,1);transition:none;will-change:transform,opacity}
+ .js .pm:not(.ready) .tl[data-n="5"]{visibility:hidden}
+ .pm-morph{position:absolute;z-index:3;left:0;top:0;height:100%;aspect-ratio:3/4;overflow:hidden;transform-origin:0 0;pointer-events:none;will-change:transform}
+ .pm-morph img{width:100%;height:100%;object-fit:cover;transform-origin:56% 50%;transform:scale(calc(1.14 - var(--in,1)*.14))}
+ .pm-morph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,28,.32),rgba(7,17,28,0) 20%,rgba(7,17,28,0) 56%,rgba(7,17,28,.6) 76%,rgba(7,17,28,.86));opacity:calc(1 - var(--e,0))}
+ .pm.ready .pm-morph,.nojs .pm-morph{display:none}
+ .pm-title{position:absolute;z-index:4;left:16px;right:16px;bottom:92px;bottom:calc(100lvh - 100svh + 92px);text-align:center;color:#fff;font:400 34px/1.1 var(--font);letter-spacing:-.02em;text-shadow:0 4px 26px rgba(4,12,22,.75);transform-origin:50% 0;pointer-events:none;will-change:transform}
+ .pm-title em{display:block;font-style:normal;font-weight:800;font-size:min(13.4vw,60px);letter-spacing:-.035em;color:var(--sky)}
+ .nojs .pm-title{top:66px;bottom:auto;transform:scale(.56)}
  .lb-stage{padding:0}.lb-th button{width:60px;height:44px}.lb>button{width:44px;height:44px}.lb .pv,.lb .nx{top:auto;bottom:86px;margin:0}.lb[open]{padding-bottom:12px;grid-template-rows:auto minmax(0,1fr) 52px auto}.lb-th{grid-row:4}.lb .x{top:22px;right:14px}
  body{font-size:15px}
  .tab{padding:13px 15px 12px;left:12px}.tab img{width:112px}.tab.small{padding:9px 12px 8px}.tab.small img{width:94px}
@@ -343,7 +355,16 @@ h2{font-size:clamp(30px,4.2vw,62px)}
  .tag{font-size:9px;padding:9px 11px;bottom:10px}.t-a{right:10px}.t-b{left:10px}
  .d3-foot{flex-direction:column;gap:20px;width:100%}.th{width:70px;height:50px;margin-left:calc(-16px + var(--spread,0)*18px)}
  .d3-foot .btn{width:100%;padding:0 8px;font-size:11px;letter-spacing:.07em}
- .ba h2{font-size:28px}.ba-btns{justify-self:start;gap:10px}.ba-btns button{width:130px;padding:16px 8px;letter-spacing:.18em;background:rgba(241,236,228,.9)}.ba-btns button.on{background:var(--blue)}
+ /* antes y despues en celular: titulo limpio, foto grande y selector deslizante */
+ .ba{height:270vh}
+ .ba .stick{height:100vh;height:100lvh;grid-template-rows:auto auto auto;align-content:center;gap:22px;padding:80px 18px 18px;padding-bottom:calc(100lvh - 100svh + 18px)}
+ .big{display:none}
+ .ba h2{font-size:28px;line-height:1.16;transform:translate3d(0,calc((1 - var(--in,1))*-36px),0);opacity:clamp(0,var(--in,1)*1.7 - .55,1)}
+ .ba .doors{width:min(100%,calc((100vh - 262px)*.8));width:min(100%,calc((100svh - 262px)*.8));transform-origin:50% 100%;transform:perspective(1300px) translate3d(0,calc((1 - var(--in,1))*64px),0) rotateX(calc((1 - var(--in,1))*26deg)) scale(calc(.8 + var(--in,1)*.2))}
+ .ba-btns{position:relative;justify-self:center;display:grid;grid-template-columns:1fr 1fr;gap:0;width:min(300px,100%);padding:5px;background:#fff;border-radius:60px;box-shadow:0 20px 34px -22px rgba(12,24,36,.55)}
+ .ba-btns::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:60px;background:var(--blue);transition:transform .45s var(--ease)}
+ .ba-btns.second::before{transform:translateX(100%)}
+ .ba-btns button,.ba-btns button.on{position:relative;width:auto;padding:16px 6px;border:0;background:none;letter-spacing:.18em}
  .yrs{padding-top:90px}.yrs-txt p{font-size:16px}
  .floats{grid-template-columns:1fr 1fr;margin-top:30px}.fl1{grid-column:span 2}.fl2{margin-top:20px}
  .card{top:calc(92px + var(--i)*16px);height:min(56svh,370px);margin-bottom:13vh}
@@ -372,6 +393,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
  .hero{--r:1!important}
  .js .word-a i,.js .reveal,.js .weeks .w,.js .quote .w{opacity:1;transform:none}
 }
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.pro{height:auto}.pro .stick{position:relative;height:100vh;height:100svh;padding:0}}
 </style>
 </head>
 <body>
@@ -428,7 +450,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
   <div class="stick">
     <div class="amb" aria-hidden="true"></div>
     <h2 id="projects-title">Nuestros <em>proyectos</em></h2>
-    <div class="mos mos-d"><div class="col" style="flex-grow:4.8000"><figure class="tl" data-n="5" data-full="assets/galeria-5-o.webp" style="aspect-ratio:825/1100;--n:5"><img src="assets/galeria-5-o.webp" alt="Cocina de madera con plafón iluminado y barra con bancos" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="2" data-full="assets/galeria-2-o.webp" style="aspect-ratio:1100/825;--n:2"><img src="assets/galeria-2-o.webp" alt="Cocina con isla, backsplash de mármol negro y bancos verdes" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:6.6667"><figure class="tl lead" data-n="1" data-full="assets/proyecto-principal-o.webp" style="aspect-ratio:1448/1086;--n:1"><img src="assets/proyecto-principal-o.webp" alt="Cocina en L con alacenas negras brillantes, repisas de madera iluminadas y cubierta tipo mármol" width="1448" height="1086" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="3" data-full="assets/galeria-3-o.webp" style="aspect-ratio:1100/825;--n:3"><img src="assets/galeria-3-o.webp" alt="Cocina con isla de mármol y frente de duelas oscuras" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:7.3236"><figure class="tl" data-n="4" data-full="assets/galeria-4-o.webp" style="aspect-ratio:1100/619;--n:4"><img src="assets/galeria-4-o.webp" alt="Cocina con isla blanca, gabinetes negros brillantes y bancos negros" width="1100" height="619" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="6" data-full="assets/galeria-6-o.webp" style="aspect-ratio:1100/883;--n:6"><img src="assets/galeria-6-o.webp" alt="Cocina blanca y madera con comedor" width="1100" height="883" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:4.8000"><figure class="tl" data-n="8" data-full="assets/galeria-8-o.webp" style="aspect-ratio:825/1100;--n:8"><img src="assets/galeria-8-o.webp" alt="Cocina con gabinetes verde olivo y alacenas blancas" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="7" data-full="assets/galeria-7-o.webp" style="aspect-ratio:1100/825;--n:7"><img src="assets/galeria-7-o.webp" alt="Cocina en L gris con iluminación bajo alacenas" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div></div><div class="mos mos-m"><div class="col" style="flex-grow:2.9446"><figure class="tl" data-n="5" data-full="assets/galeria-5-o.webp" style="aspect-ratio:825/1100;--n:5"><img src="assets/galeria-5-o.webp" alt="Cocina de madera con plafón iluminado y barra con bancos" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl lead" data-n="1" data-full="assets/proyecto-principal-o.webp" style="aspect-ratio:1448/1086;--n:1"><img src="assets/proyecto-principal-o.webp" alt="Cocina en L con alacenas negras brillantes, repisas de madera iluminadas y cubierta tipo mármol" width="1448" height="1086" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="4" data-full="assets/galeria-4-o.webp" style="aspect-ratio:1100/619;--n:4"><img src="assets/galeria-4-o.webp" alt="Cocina con isla blanca, gabinetes negros brillantes y bancos negros" width="1100" height="619" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="3" data-full="assets/galeria-3-o.webp" style="aspect-ratio:1100/825;--n:3"><img src="assets/galeria-3-o.webp" alt="Cocina con isla de mármol y frente de duelas oscuras" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:2.7502"><figure class="tl" data-n="8" data-full="assets/galeria-8-o.webp" style="aspect-ratio:825/1100;--n:8"><img src="assets/galeria-8-o.webp" alt="Cocina con gabinetes verde olivo y alacenas blancas" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="2" data-full="assets/galeria-2-o.webp" style="aspect-ratio:1100/825;--n:2"><img src="assets/galeria-2-o.webp" alt="Cocina con isla, backsplash de mármol negro y bancos verdes" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="7" data-full="assets/galeria-7-o.webp" style="aspect-ratio:1100/825;--n:7"><img src="assets/galeria-7-o.webp" alt="Cocina en L gris con iluminación bajo alacenas" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="6" data-full="assets/galeria-6-o.webp" style="aspect-ratio:1100/883;--n:6"><img src="assets/galeria-6-o.webp" alt="Cocina blanca y madera con comedor" width="1100" height="883" loading="lazy"><span aria-hidden="true">+</span></figure></div></div>
+    <div class="mos mos-d"><div class="col" style="flex-grow:4.8000"><figure class="tl" data-n="5" data-full="assets/galeria-5-o.webp" style="aspect-ratio:825/1100;--n:5"><img src="assets/galeria-5-o.webp" alt="Cocina de madera con plafón iluminado y barra con bancos" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="2" data-full="assets/galeria-2-o.webp" style="aspect-ratio:1100/825;--n:2"><img src="assets/galeria-2-o.webp" alt="Cocina con isla, backsplash de mármol negro y bancos verdes" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:6.6667"><figure class="tl lead" data-n="1" data-full="assets/proyecto-principal-o.webp" style="aspect-ratio:1448/1086;--n:1"><img src="assets/proyecto-principal-o.webp" alt="Cocina en L con alacenas negras brillantes, repisas de madera iluminadas y cubierta tipo mármol" width="1448" height="1086" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="3" data-full="assets/galeria-3-o.webp" style="aspect-ratio:1100/825;--n:3"><img src="assets/galeria-3-o.webp" alt="Cocina con isla de mármol y frente de duelas oscuras" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:7.3236"><figure class="tl" data-n="4" data-full="assets/galeria-4-o.webp" style="aspect-ratio:1100/619;--n:4"><img src="assets/galeria-4-o.webp" alt="Cocina con isla blanca, gabinetes negros brillantes y bancos negros" width="1100" height="619" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="6" data-full="assets/galeria-6-o.webp" style="aspect-ratio:1100/883;--n:6"><img src="assets/galeria-6-o.webp" alt="Cocina blanca y madera con comedor" width="1100" height="883" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:4.8000"><figure class="tl" data-n="8" data-full="assets/galeria-8-o.webp" style="aspect-ratio:825/1100;--n:8"><img src="assets/galeria-8-o.webp" alt="Cocina con gabinetes verde olivo y alacenas blancas" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="7" data-full="assets/galeria-7-o.webp" style="aspect-ratio:1100/825;--n:7"><img src="assets/galeria-7-o.webp" alt="Cocina en L gris con iluminación bajo alacenas" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div></div><div class="pm"><div class="mos pm-mos"><div class="col" style="flex-grow:2.9446"><figure class="tl" data-n="5" data-full="assets/galeria-5.webp" style="aspect-ratio:825/1100;--n:5"><img src="assets/galeria-5.webp" alt="Cocina de madera con plafón iluminado y barra con bancos" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl lead" data-n="1" data-full="assets/proyecto-principal-o.webp" style="aspect-ratio:1448/1086;--n:1"><img src="assets/proyecto-principal-o.webp" alt="Cocina en L con alacenas negras brillantes, repisas de madera iluminadas y cubierta tipo mármol" width="1448" height="1086" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="4" data-full="assets/galeria-4-o.webp" style="aspect-ratio:1100/619;--n:4"><img src="assets/galeria-4-o.webp" alt="Cocina con isla blanca, gabinetes negros brillantes y bancos negros" width="1100" height="619" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="3" data-full="assets/galeria-3-o.webp" style="aspect-ratio:1100/825;--n:3"><img src="assets/galeria-3-o.webp" alt="Cocina con isla de mármol y frente de duelas oscuras" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure></div><div class="col" style="flex-grow:2.7502"><figure class="tl" data-n="8" data-full="assets/galeria-8-o.webp" style="aspect-ratio:825/1100;--n:8"><img src="assets/galeria-8-o.webp" alt="Cocina con gabinetes verde olivo y alacenas blancas" width="825" height="1100" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="2" data-full="assets/galeria-2-o.webp" style="aspect-ratio:1100/825;--n:2"><img src="assets/galeria-2-o.webp" alt="Cocina con isla, backsplash de mármol negro y bancos verdes" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="7" data-full="assets/galeria-7-o.webp" style="aspect-ratio:1100/825;--n:7"><img src="assets/galeria-7-o.webp" alt="Cocina en L gris con iluminación bajo alacenas" width="1100" height="825" loading="lazy"><span aria-hidden="true">+</span></figure><figure class="tl" data-n="6" data-full="assets/galeria-6-o.webp" style="aspect-ratio:1100/883;--n:6"><img src="assets/galeria-6-o.webp" alt="Cocina blanca y madera con comedor" width="1100" height="883" loading="lazy"><span aria-hidden="true">+</span></figure></div></div><div class="pm-morph" aria-hidden="true"><img src="assets/galeria-5.webp" alt="" width="1050" height="1400" loading="lazy"></div><p class="pm-title" aria-hidden="true">Nuestros <em>proyectos</em></p></div>
     <div class="morph" aria-hidden="true"><img src="assets/proyecto-principal-o.webp" alt="" loading="lazy"></div>
   </div>
 </section>
@@ -536,9 +558,14 @@ $$(".fl").forEach(f=>f.style.setProperty("--s",f.dataset.speed));
 
 /* medidas */
 let vh=innerHeight,vw=innerWidth;
+const phone=matchMedia("(max-width:700px)"),pm=$(".pm",pro),pmMos=$(".pm-mos",pm),pmMorph=$(".pm-morph",pm),pmTitle=$(".pm-title",pm);let P=null;
 const proStick=$(".stick",pro),morph=$(".morph",pro),proH=$("h2",pro);let G=null;
 const rel=el=>{let x=0,y=0,n=el;while(n&&n!==proStick){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 const measure=()=>{vh=innerHeight;vw=innerWidth;
+ if(phone.matches){G=null;pro.classList.remove("zoom");
+  const W=pm.clientWidth,H=pm.clientHeight,iw=H*.75,cols=$$(".col",pmMos);
+  const tiles=cols.flatMap((c,ci)=>$$(".tl",c).map((el,row)=>({el,row,dir:ci?1:-1}))).filter(o=>o.el.dataset.n!=="5");
+  P={W,H,x0:-(iw-W)*.56,s1:0,to:rel($('.tl[data-n="5"]',pmMos)),tiles,ty:66-pmTitle.offsetTop};P.s1=P.to.w/iw;dirty=true;return}
  const mos=$$(".mos",pro).find(m=>getComputedStyle(m).display!=="none"),W=proStick.clientWidth,H=proStick.clientHeight,tall=W<H*.9;
  const from=tall?{x:0,y:(H-W*.75)/2+20,w:W,h:W*.75}:{x:0,y:0,w:W,h:H};
  const tiles=$$(".tl",mos).filter(t=>!t.classList.contains("lead")).map(el=>{const r=rel(el),dx=r.x+r.w/2-W/2,dy=r.y+r.h/2-H/2;return{el,dx,dy,d:Math.min(1,Math.hypot(dx/W,dy/H)*1.8)}});
@@ -580,6 +607,20 @@ function frame(){
     if(manual===null)range.value=Math.round(w*100);
     set(fan,"--spread",ease(seg(p,.55,.9)))}
 
+  if(phone.matches&&P&&near(pro)){const top=pro.getBoundingClientRect().top,q=reduce?1:clamp(1-top/vh);
+    const p=reduce?1:smooth("pm",clamp(-top/Math.max(1,pro.offsetHeight-proStick.offsetHeight)),.2),e=ease(seg(p,.1,.72)),done=e>=.999;
+    set(pm,"--in",q);set(pm,"--e",e);
+    const s=1+(P.s1-1)*e;
+    pmMorph.style.transform=`translate3d(${(P.x0+(P.to.x-P.x0)*e).toFixed(2)}px,${(P.to.y*e).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
+    pmMorph.style.borderRadius=(10*e/s).toFixed(1)+"px";
+    pm.classList.toggle("ready",done);pmMos.classList.toggle("ready",done);
+    P.tiles.forEach(o=>{const t=ease(seg(e,.06+o.row*.1,.68+o.row*.106)),u=1-t;
+      set(o.el,"--x",(o.dir*P.W*.8*u).toFixed(1)+"px");set(o.el,"--y",(o.dir*(150+o.row*46)*u).toFixed(1)+"px");set(o.el,"--rz",(o.dir*11*u).toFixed(2)+"deg");set(o.el,"--k",1+.45*u);set(o.el,"--a",clamp(t*1.7))});
+    pmTitle.style.transform=`translate3d(0,${(P.ty*e+(1-clamp((q-.45)*1.9))*46).toFixed(2)}px,0) scale(${(1-.44*e).toFixed(4)})`;
+    pmTitle.style.opacity=clamp((q-.5)*2.4).toFixed(3)}
+
+  if(phone.matches&&near(ba))set(ba,"--in",reduce?1:ease(clamp(1-ba.getBoundingClientRect().top/vh)));
+
   if(near(pro)&&G){const p=reduce?1:smooth("pro",pinP(pro),.11),e=ease(seg(p,.08,.66));set(pro,"--e",e);set(pro,"--c",reduce?1:seg(e,.3,.72));
     pro.classList.toggle("zoom",e<.999);G.mos.classList.toggle("ready",e>=.999);
     const L=(a,b)=>(a+(b-a)*e).toFixed(2)+"px",f=G.from,t=G.to;
@@ -589,7 +630,7 @@ function frame(){
   if(near(ba)){const p=smooth("ba",pinP(ba),.1);const t=seg(p,.12,.84);set(ba,"--p",t);
     slats.forEach((s,i)=>{const r=ease(seg(t,i*.09,i*.09+.55));set(s,"--r",r);set(s,"--edge",Math.sin(r*Math.PI))});
     const dr=$(".doors");dr.classList.toggle("at-a",t<.002);dr.classList.toggle("at-b",t>.998);
-    baBtns.forEach(b=>b.classList.toggle("on",(t>.5)===(b.dataset.go==="1")))}
+    baBtns.forEach(b=>b.classList.toggle("on",(t>.5)===(b.dataset.go==="1")));$(".ba-btns").classList.toggle("second",t>.5)}
 
   if(near(yrs)){set(yrs,"--q",smooth("yrs",flowQ(yrs)));$$(".fl",yrs).forEach((f,i)=>set(f,"--q",smooth("fl"+i,flowQ(f))))}
 
@@ -628,6 +669,9 @@ baBtns.forEach(b=>b.addEventListener("click",()=>{const top=ba.getBoundingClient
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains("deck")?"open":"in");io.unobserve(e.target)}}),{threshold:.18});
 $$(".reveal,.deck").forEach(e=>io.observe(e));
 
+/* escena de celular: las fotos se cargan y decodifican antes de llegar, para que la animacion no tropiece */
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$$("img",pm).forEach(i=>{i.loading="eager";i.decode&&i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:"1200px 0px"}).observe(pm);
+
 /* video */
 const vf=$(".video iframe"),lv=()=>{if(!vf.src){vf.addEventListener("load",()=>vf.classList.add("ready"),{once:true});vf.src=vf.dataset.src}};
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){lv();o.disconnect()}},{rootMargin:"1500px 0px"}).observe(vf);
@@ -656,6 +700,7 @@ addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowRight")show(g
 /* boton flotante */
 const fl=$(".float"),seen=new Set(),fo=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fl.classList.toggle("off",seen.size>0)},{threshold:.6});
 $$(".h-side .btn,.d3-foot .btn,.o-card .btn,.end-txt .btn").forEach(t=>fo.observe(t));
+if(phone.matches){fo.observe($(".ba-btns"));fo.observe(pmMos)}
 if(hash){addEventListener("load",()=>setTimeout(()=>{measure();scrollTo(0,+hash[1])},300))}
 })();
 </script>
