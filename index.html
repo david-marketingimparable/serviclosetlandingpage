@@ -385,6 +385,10 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.pro{height:auto}.pro .stick{position:relative;height:100vh;height:100svh;padding:0}}
 @media (max-width:700px) and (max-aspect-ratio:2/3){.hero .stage img.l-bg,.hero .stage img.l-fg{left:14%;width:76%;transform-origin:50% 66%}}
 .nojs .n30-line{fill:var(--navy)}
+/* nuevo orden: los 30 anos suben como una hoja sobre la portada, y los testimonios respiran antes de la franja */
+.hero+.yrs{overflow-x:clip;overflow-y:visible;border-radius:clamp(26px,3.4vw,46px) clamp(26px,3.4vw,46px) 0 0}
+.say+.band{margin-top:0}
+.say:has(+.band){padding-bottom:clamp(104px,11vw,160px)}
 </style>
 </head>
 <body>
@@ -410,6 +414,34 @@ h2{font-size:clamp(30px,4.2vw,62px)}
     </div>
     <span class="cue" aria-hidden="true"><i></i></span>
   </div>
+</section>
+
+<section class="yrs" data-flow aria-labelledby="fab-title">
+  <div class="yrs-in">
+    <div class="num" aria-hidden="true">
+      <svg viewBox="0 72 640 326" preserveAspectRatio="xMidYMid meet">
+        <defs><clipPath id="c30"><text class="n30" x="320" y="365" text-anchor="middle">30</text></clipPath></defs>
+        <g clip-path="url(#c30)"><image class="n-img" data-href="assets/cotiza-cocina-final-o.webp" x="-40" y="-90" width="720" height="600" preserveAspectRatio="xMidYMid slice"/></g>
+        <text class="n30 n30-line" x="320" y="365" text-anchor="middle">30</text>
+      </svg>
+      <span class="plus">+</span>
+    </div>
+    <div class="yrs-txt reveal"><h2 id="fab-title">Más de 30 años <em>fabricando</em></h2><p>Fabricamos tu cocina en nuestro taller, sin intermediarios. Puedes ver materiales y acabados en nuestro showroom.</p></div>
+  </div>
+  <div class="floats">
+    <figure class="fl fl1" data-speed="-34" data-full="assets/showroom-3-hd.webp"><img src="assets/showroom-3-hd.webp" srcset="assets/showroom-3-800.webp 800w, assets/showroom-3-1080.webp 1080w, assets/showroom-3-hd.webp 1200w" sizes="(max-width:700px) 86vw, 460px" alt="Asesor de Servicloset mostrando muestras de materiales a clientes en la isla del showroom" loading="lazy"></figure>
+    <figure class="fl fl2" data-speed="40" data-full="assets/showroom-1-o.webp"><img src="assets/showroom-1-o.webp" srcset="assets/showroom-1-420.webp 420w, assets/showroom-1-o.webp 623w" sizes="(max-width:700px) 44vw, 350px" alt="Clientes y asesores recorriendo una cocina de exhibición en el showroom de Servicloset" loading="lazy"></figure>
+    <figure class="fl fl3" data-speed="-56" data-full="assets/showroom-2-o.webp"><img src="assets/showroom-2-o.webp" srcset="assets/showroom-2-420.webp 420w, assets/showroom-2-o.webp 753w" sizes="(max-width:700px) 44vw, 350px" alt="Asesora de Servicloset atendiendo a una pareja con cotización en mano en el showroom" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="say" id="testimonios" aria-labelledby="reviews-title">
+  <h2 id="reviews-title" class="reveal">Lo que dicen <em>nuestros clientes</em></h2>
+  <div class="feat" data-flow>
+    <div class="vid-wrap reveal"><div class="video"><iframe data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fservicloset%2Fvideos%2F1480706102564916%2F&show_text=false&width=720&height=720" title="Testimonio en video de un cliente de Servicloset" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe><span class="fb-shield fb-shield-top" aria-hidden="true"></span><span class="fb-shield fb-shield-corner" aria-hidden="true"></span></div></div>
+    <article class="quote"><span class="mark" aria-hidden="true">“</span><p><span class="w">Me</span> <span class="w">recomendaron</span> <span class="w">este</span> <span class="w">lugar</span> <span class="w">para</span> <span class="w">cotizar</span> <span class="w">mi</span> <span class="w">cocina,</span> <span class="w">fueron</span> <span class="w">muy</span> <span class="w">atentos</span> <span class="w">a</span> <span class="w">los</span> <span class="w">requerimientos</span> <span class="w">que</span> <span class="w">solicité,</span> <span class="w">me</span> <span class="w">hicieron</span> <span class="w">un</span> <span class="w">diseño</span> <span class="w">que</span> <span class="w">a</span> <span class="w">mí</span> <span class="w">y</span> <span class="w">a</span> <span class="w">mi</span> <span class="w">esposa</span> <span class="w">nos</span> <span class="w">gustó,</span> <span class="w">por</span> <span class="w">lo</span> <span class="w">cual</span> <span class="w">decidimos</span> <span class="w">comprar</span> <span class="w">la</span> <span class="w">cocina</span> <span class="w">con</span> <span class="w">ellos.</span> <span class="w">Los</span> <span class="w">materiales</span> <span class="w">son</span> <span class="w">de</span> <span class="w">alta</span> <span class="w">calidad</span> <span class="w">y</span> <span class="w">así</span> <span class="w">también</span> <span class="w">los</span> <span class="w">acabados</span> <span class="w">que</span> <span class="w">realizan.</span> <span class="w">Me</span> <span class="w">entregaron</span> <span class="w">a</span> <span class="w">tiempo</span> <span class="w">y</span> <span class="w">quedó</span> <span class="w">exactamente</span> <span class="w">como</span> <span class="w">el</span> <span class="w">diseño</span> <span class="w">propuesto,</span> <span class="w">la</span> <span class="w">cocina</span> <span class="w">tiene</span> <span class="w">todo</span> <span class="w">lo</span> <span class="w">que</span> <span class="w">pedí.</span> <span class="w">En</span> <span class="w">cuestión</span> <span class="w">de</span> <span class="w">precio/calidad,</span> <span class="w">comparándolos</span> <span class="w">con</span> <span class="w">otras</span> <span class="w">opciones</span> <span class="w">que</span> <span class="w">vi,</span> <span class="w">en</span> <span class="w">realidad</span> <span class="w">son</span> <span class="w">la</span> <span class="w">mejor</span> <span class="w">opción</span> <span class="w">que</span> <span class="w">encontré.</span> <span class="w">La</span> <span class="w">verdad</span> <span class="w">estoy</span> <span class="w">muy</span> <span class="w">contento</span> <span class="w">con</span> <span class="w">el</span> <span class="w">trabajo</span> <span class="w">que</span> <span class="w">me</span> <span class="w">hicieron,</span> <span class="w">¡100%</span> <span class="w">recomendables!</span></p><footer><span class="av" aria-hidden="true">A</span><strong>Abraham Martínez</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></footer></article>
+  </div>
+  <div class="deck"><article class="rv" style="--k:-1"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><p>“Excelente atención y explicación de las cocinas y clósets que allí ofrecen. Te aconsejan y recomiendan lo mejor para tu casa.”</p><footer><span class="av" aria-hidden="true">J</span><strong>Jesús Roberto Moncada</strong></footer></article><article class="rv" style="--k:0"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><p>“Muy buen servicio el que brindan, siempre muy atentos, te resuelven las dudas, te ayudan a tener lo que necesitas en tus clósets o cocinas. ¡La verdad es que yo lo recomiendo mucho!”</p><footer><span class="av" aria-hidden="true">L</span><strong>Laura Guerra</strong></footer></article><article class="rv" style="--k:1"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><p>“Me encantó el trato, estoy fascinada con los muebles en mi consultorio. Fueron muy amables, en el showroom tienen muy buena variedad y te resuelven todas tus dudas, excelentes materiales y el precio es justo. Tengo ya 2 años con todos mis muebles del consultorio y lucen como nuevos.”</p><footer><span class="av" aria-hidden="true">S</span><strong>Sarai Martínez</strong></footer></article></div>
 </section>
 
 <section class="band" aria-label="Lo que ofrecemos">
@@ -451,25 +483,6 @@ h2{font-size:clamp(30px,4.2vw,62px)}
   </div>
 </section>
 
-<section class="yrs" data-flow aria-labelledby="fab-title">
-  <div class="yrs-in">
-    <div class="num" aria-hidden="true">
-      <svg viewBox="0 72 640 326" preserveAspectRatio="xMidYMid meet">
-        <defs><clipPath id="c30"><text class="n30" x="320" y="365" text-anchor="middle">30</text></clipPath></defs>
-        <g clip-path="url(#c30)"><image class="n-img" data-href="assets/cotiza-cocina-final-o.webp" x="-40" y="-90" width="720" height="600" preserveAspectRatio="xMidYMid slice"/></g>
-        <text class="n30 n30-line" x="320" y="365" text-anchor="middle">30</text>
-      </svg>
-      <span class="plus">+</span>
-    </div>
-    <div class="yrs-txt reveal"><h2 id="fab-title">Más de 30 años <em>fabricando</em></h2><p>Fabricamos tu cocina en nuestro taller, sin intermediarios. Puedes ver materiales y acabados en nuestro showroom.</p></div>
-  </div>
-  <div class="floats">
-    <figure class="fl fl1" data-speed="-34" data-full="assets/showroom-3-hd.webp"><img src="assets/showroom-3-hd.webp" alt="Asesor de Servicloset mostrando muestras de materiales a clientes en la isla del showroom" loading="lazy"></figure>
-    <figure class="fl fl2" data-speed="40" data-full="assets/showroom-1-o.webp"><img src="assets/showroom-1-o.webp" alt="Clientes y asesores recorriendo una cocina de exhibición en el showroom de Servicloset" loading="lazy"></figure>
-    <figure class="fl fl3" data-speed="-56" data-full="assets/showroom-2-o.webp"><img src="assets/showroom-2-o.webp" alt="Asesora de Servicloset atendiendo a una pareja con cotización en mano en el showroom" loading="lazy"></figure>
-  </div>
-</section>
-
 <section class="how" id="proceso" aria-labelledby="process-title">
   <div class="how-grid">
     <div class="how-head"><h2 id="process-title">Cómo <em>trabajamos</em></h2><div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><b>01</b></div></div>
@@ -491,15 +504,6 @@ h2{font-size:clamp(30px,4.2vw,62px)}
   <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span></div></li></ol>
   </div>
   <div class="weeks" data-flow><p><span class="w">Tu</span> <span class="w">cocina</span> <span class="w">lista</span> <span class="w">en</span> <span class="w">6</span> <span class="w">a</span> <span class="w">7</span> <span class="w">semanas.</span></p><div class="ticks" aria-hidden="true"><i style="--t:1"><b>1</b></i><i style="--t:2"><b>2</b></i><i style="--t:3"><b>3</b></i><i style="--t:4"><b>4</b></i><i style="--t:5"><b>5</b></i><i style="--t:6"><b>6</b></i><i style="--t:7"><b>7</b></i></div></div>
-</section>
-
-<section class="say" id="testimonios" aria-labelledby="reviews-title">
-  <h2 id="reviews-title" class="reveal">Lo que dicen <em>nuestros clientes</em></h2>
-  <div class="feat" data-flow>
-    <div class="vid-wrap reveal"><div class="video"><iframe data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fservicloset%2Fvideos%2F1480706102564916%2F&show_text=false&width=720&height=720" title="Testimonio en video de un cliente de Servicloset" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe><span class="fb-shield fb-shield-top" aria-hidden="true"></span><span class="fb-shield fb-shield-corner" aria-hidden="true"></span></div></div>
-    <article class="quote"><span class="mark" aria-hidden="true">“</span><p><span class="w">Me</span> <span class="w">recomendaron</span> <span class="w">este</span> <span class="w">lugar</span> <span class="w">para</span> <span class="w">cotizar</span> <span class="w">mi</span> <span class="w">cocina,</span> <span class="w">fueron</span> <span class="w">muy</span> <span class="w">atentos</span> <span class="w">a</span> <span class="w">los</span> <span class="w">requerimientos</span> <span class="w">que</span> <span class="w">solicité,</span> <span class="w">me</span> <span class="w">hicieron</span> <span class="w">un</span> <span class="w">diseño</span> <span class="w">que</span> <span class="w">a</span> <span class="w">mí</span> <span class="w">y</span> <span class="w">a</span> <span class="w">mi</span> <span class="w">esposa</span> <span class="w">nos</span> <span class="w">gustó,</span> <span class="w">por</span> <span class="w">lo</span> <span class="w">cual</span> <span class="w">decidimos</span> <span class="w">comprar</span> <span class="w">la</span> <span class="w">cocina</span> <span class="w">con</span> <span class="w">ellos.</span> <span class="w">Los</span> <span class="w">materiales</span> <span class="w">son</span> <span class="w">de</span> <span class="w">alta</span> <span class="w">calidad</span> <span class="w">y</span> <span class="w">así</span> <span class="w">también</span> <span class="w">los</span> <span class="w">acabados</span> <span class="w">que</span> <span class="w">realizan.</span> <span class="w">Me</span> <span class="w">entregaron</span> <span class="w">a</span> <span class="w">tiempo</span> <span class="w">y</span> <span class="w">quedó</span> <span class="w">exactamente</span> <span class="w">como</span> <span class="w">el</span> <span class="w">diseño</span> <span class="w">propuesto,</span> <span class="w">la</span> <span class="w">cocina</span> <span class="w">tiene</span> <span class="w">todo</span> <span class="w">lo</span> <span class="w">que</span> <span class="w">pedí.</span> <span class="w">En</span> <span class="w">cuestión</span> <span class="w">de</span> <span class="w">precio/calidad,</span> <span class="w">comparándolos</span> <span class="w">con</span> <span class="w">otras</span> <span class="w">opciones</span> <span class="w">que</span> <span class="w">vi,</span> <span class="w">en</span> <span class="w">realidad</span> <span class="w">son</span> <span class="w">la</span> <span class="w">mejor</span> <span class="w">opción</span> <span class="w">que</span> <span class="w">encontré.</span> <span class="w">La</span> <span class="w">verdad</span> <span class="w">estoy</span> <span class="w">muy</span> <span class="w">contento</span> <span class="w">con</span> <span class="w">el</span> <span class="w">trabajo</span> <span class="w">que</span> <span class="w">me</span> <span class="w">hicieron,</span> <span class="w">¡100%</span> <span class="w">recomendables!</span></p><footer><span class="av" aria-hidden="true">A</span><strong>Abraham Martínez</strong><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span></footer></article>
-  </div>
-  <div class="deck"><article class="rv" style="--k:-1"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><p>“Excelente atención y explicación de las cocinas y clósets que allí ofrecen. Te aconsejan y recomiendan lo mejor para tu casa.”</p><footer><span class="av" aria-hidden="true">J</span><strong>Jesús Roberto Moncada</strong></footer></article><article class="rv" style="--k:0"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><p>“Muy buen servicio el que brindan, siempre muy atentos, te resuelven las dudas, te ayudan a tener lo que necesitas en tus clósets o cocinas. ¡La verdad es que yo lo recomiendo mucho!”</p><footer><span class="av" aria-hidden="true">L</span><strong>Laura Guerra</strong></footer></article><article class="rv" style="--k:1"><span class="stars" aria-label="5 de 5 estrellas">★★★★★</span><p>“Me encantó el trato, estoy fascinada con los muebles en mi consultorio. Fueron muy amables, en el showroom tienen muy buena variedad y te resuelven todas tus dudas, excelentes materiales y el precio es justo. Tengo ya 2 años con todos mis muebles del consultorio y lucen como nuevos.”</p><footer><span class="av" aria-hidden="true">S</span><strong>Sarai Martínez</strong></footer></article></div>
 </section>
 
 <section class="offer pin" data-pin aria-labelledby="offer-title">
@@ -664,10 +668,10 @@ $$(".reveal,.deck").forEach(e=>io.observe(e));
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$$("img",pm).forEach(i=>{i.loading="eager";i.decode&&i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:"1200px 0px"}).observe(pm);
 
 /* fotos de mas abajo: no compiten con la portada, se piden unas pantallas antes de llegar */
-const soon=(el,fn)=>new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:"2000px 0px"}).observe(el);
+const soon=(el,fn,m=2000)=>new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:m+"px 0px"}).observe(el);
 soon(ba,()=>$(".doors").classList.add("go"));
-soon(yrs,()=>{const n=$(".n-img");n.setAttribute("href",n.dataset.href)});
-soon(feat,()=>$(".video").classList.add("go"));
+soon(yrs,()=>{const n=$(".n-img");n.setAttribute("href",n.dataset.href)},600);
+soon(feat,()=>$(".video").classList.add("go"),1200);
 
 /* video */
 const vf=$(".video iframe"),lv=()=>{if(!vf.src){vf.addEventListener("load",()=>vf.classList.add("ready"),{once:true});vf.src=vf.dataset.src}};
