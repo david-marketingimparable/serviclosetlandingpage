@@ -18,6 +18,7 @@
         if (n > 3) return;
         tries.set(i, n);
         setTimeout(function () {
+          if (i.parentNode.tagName === "PICTURE") i.parentNode.querySelectorAll("source").forEach(function (s) { s.remove(); });
           if (i.srcset) { i.removeAttribute("srcset"); i.removeAttribute("sizes"); }
           var u = new URL(i.getAttribute("src"), location.href);
           u.searchParams.set("r", n);
@@ -28,7 +29,7 @@
   </script>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"></noscript>
-<link rel="preload" as="image" href="assets/v2/hero-bg.webp" imagesrcset="assets/v2/hero-bg-1400.webp 1400w, assets/v2/hero-bg.webp 1920w" imagesizes="(max-width:700px) 96vh, max(100vw,133.34vh)" fetchpriority="high"><link rel="preload" as="image" href="assets/v2/hero-fg.webp" imagesrcset="assets/v2/hero-fg-1400.webp 1400w, assets/v2/hero-fg.webp 1920w" imagesizes="(max-width:700px) 96vh, max(100vw,133.34vh)" fetchpriority="high">
+<link rel="preload" as="image" media="not all and (max-width:700px) and (max-aspect-ratio:2/3)" href="assets/v2/hero-bg.webp" imagesrcset="assets/v2/hero-bg-1400.webp 1400w, assets/v2/hero-bg.webp 1920w" imagesizes="(max-width:700px) 96vh, max(100vw,133.34vh)" fetchpriority="high"><link rel="preload" as="image" media="not all and (max-width:700px) and (max-aspect-ratio:2/3)" href="assets/v2/hero-fg.webp" imagesrcset="assets/v2/hero-fg-1400.webp 1400w, assets/v2/hero-fg.webp 1920w" imagesizes="(max-width:700px) 96vh, max(100vw,133.34vh)" fetchpriority="high"><link rel="preload" as="image" media="(max-width:700px) and (max-aspect-ratio:2/3)" href="assets/v2/hero-bg-c1064.webp" imagesrcset="assets/v2/hero-bg-c1064.webp 1064w, assets/v2/hero-bg-c1459.webp 1459w" imagesizes="73vh" fetchpriority="high"><link rel="preload" as="image" media="(max-width:700px) and (max-aspect-ratio:2/3)" href="assets/v2/hero-fg-c1064.webp" imagesrcset="assets/v2/hero-fg-c1064.webp 1064w, assets/v2/hero-fg-c1459.webp 1459w" imagesizes="73vh" fetchpriority="high">
 <script>document.documentElement.className="js"</script>
 <style>@font-face{font-family: "Montserrat Fallback";src: local("Arial"), local("Helvetica");size-adjust: 112%;ascent-override: 86.6%;descent-override: 22.3%;line-gap-override: 0%;}:root{--ink:#0c1824;--navy:#112a42;--blue:#1f76b0;--blue-d:#1b6a9f;--sky:#8ccbf0;--paper:#fbf9f6;--sand:#f1ece4;--text:#33404d;--muted:#6c7784;--wa:#25d366;--font:"Montserrat","Montserrat Fallback",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
@@ -60,6 +61,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cam{position:absolute;inset:0;overflow:hidden;transform-origin:50% 40%;transform:scale(calc(1 - var(--out,0)*.13));border-radius:calc(var(--out,0)*34px)}
 .stage{--wf:min(17.6vw,25.3vh);--wy:calc(39.5% - var(--r,0)*9%);position:absolute;left:50%;top:50%;width:max(100vw,133.34vh);aspect-ratio:4/3;transform:translate(-50%,-50%)}
+.stage picture{display:contents}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .l-bg{transform-origin:52% 66%;transform:translate3d(calc(var(--mx,0)*-7px),calc(var(--my,0)*-5px),0) scale(calc(1.045 + var(--p,0)*.05));filter:brightness(calc(1 - var(--r,0)*.36))}
 .l-fg{transform-origin:52% 66%;transform:translate3d(calc(var(--mx,0)*9px),calc(var(--my,0)*6px),0) scale(calc(1.045 + var(--p,0)*.095));filter:brightness(calc(1 - var(--r,0)*.36)) drop-shadow(0 14px 22px rgba(4,12,22,.28))}
@@ -155,8 +157,9 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .doors{position:relative;grid-column:2;grid-row:1;display:flex;height:min(78vh,820px);aspect-ratio:880/1100;perspective:1800px;filter:drop-shadow(0 40px 40px rgba(12,24,36,.28))}
 .slat{position:relative;flex:1;height:100%;transform-style:preserve-3d;transform:rotateY(calc(var(--r,0)*180deg))}
 .face{position:absolute;inset:0 -.5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-size:600% 100%;background-position:calc(var(--i)*20%) 0}
-.face.old{background-image:url("assets/cocina4-o.webp")}
-.face.new{background-image:url("assets/cocina3-o.webp");transform:rotateY(180deg)}
+.go .face.old,.nojs .face.old{background-image:url("assets/cocina4-o.webp")}
+.face.new{transform:rotateY(180deg)}
+.go .face.new,.nojs .face.new{background-image:url("assets/cocina3-o.webp")}
 .face::after{content:"";position:absolute;top:44%;height:12%;right:7px;width:3px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 2px 6px rgba(0,0,0,.4);opacity:var(--edge,0)}
 .doors .rest{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:2;transform:translateZ(1px)}
 .doors.at-a .rest.ra,.doors.at-b .rest.rb{opacity:1}
@@ -220,7 +223,8 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 .say>h2{text-align:center;max-width:14em;margin:0 auto clamp(50px,6vw,90px)}
 .feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(34px,5vw,90px);align-items:center;max-width:1260px;margin:0 auto}
 .vid-wrap{background:var(--ink);padding:12px;border-radius:24px;box-shadow:24px 24px 0 var(--sky),0 50px 70px -40px rgba(12,24,36,.6)}
-.video{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000 url("assets/video-poster.webp") center/cover no-repeat}
+.video{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000 center/cover no-repeat}
+.video.go,.nojs .video{background-image:url("assets/video-poster.webp")}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s}.video iframe.ready{opacity:1}.fb-shield{position:absolute;z-index:3}.fb-shield-top{top:0;left:0;right:0;height:16%}.fb-shield-corner{right:0;bottom:0;width:13%;height:12%}
 .mark{display:block;font:800 130px/.7 var(--font);color:var(--blue);height:70px}
 .quote p{font:600 clamp(19px,2vw,31px)/1.55 var(--font);letter-spacing:-.012em}
@@ -370,7 +374,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
  .float{right:14px;bottom:14px;height:56px;min-width:56px;padding:0 15.5px}
 }
 .doors picture{display:contents}
-@media (max-width:700px) and (max-resolution:1.9dppx){.face.old{background-image:url("assets/cocina4-m.webp")}.face.new{background-image:url("assets/cocina3-m.webp")}}
+@media (max-width:700px) and (max-resolution:1.9dppx){.go .face.old,.nojs .face.old{background-image:url("assets/cocina4-m.webp")}.go .face.new,.nojs .face.new{background-image:url("assets/cocina3-m.webp")}}
 @media (hover:none){.cursor{display:none}}
 @media (prefers-reduced-motion:reduce){
  .pro{height:auto}.pro .stick{position:static;height:auto;padding:90px 0}.tl::after{display:none}
@@ -379,11 +383,13 @@ h2{font-size:clamp(30px,4.2vw,62px)}
  .js .word-a i,.js .reveal,.js .weeks .w,.js .quote .w{opacity:1;transform:none}
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.pro{height:auto}.pro .stick{position:relative;height:100vh;height:100svh;padding:0}}
+@media (max-width:700px) and (max-aspect-ratio:2/3){.hero .stage img.l-bg,.hero .stage img.l-fg{left:14%;width:76%;transform-origin:50% 66%}}
+.nojs .n30-line{fill:var(--navy)}
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
-<header class="tab"><a href="#inicio" aria-label="Servicloset &amp; Home, diseño de cocinas y closets"><img src="assets/logo-servicloset-azul-480.webp" alt="Servicloset &amp; Home" width="480" height="159"></a></header>
+<header class="tab"><a href="#inicio" aria-label="Servicloset &amp; Home, diseño de cocinas y closets"><img src="assets/logo-servicloset-azul-480.webp" srcset="assets/logo-servicloset-azul-224.webp 224w, assets/logo-servicloset-azul-340.webp 340w, assets/logo-servicloset-azul-480.webp 480w" sizes="(max-width:700px) 112px, 152px" alt="Servicloset &amp; Home" width="480" height="159"></a></header>
 
 <main id="inicio">
 <section class="hero pin" data-pin aria-labelledby="hero-title">
@@ -391,9 +397,9 @@ h2{font-size:clamp(30px,4.2vw,62px)}
   <div class="stick">
     <div class="cam">
       <div class="stage">
-        <img class="l-bg" src="assets/v2/hero-bg.webp" srcset="assets/v2/hero-bg-1400.webp 1400w, assets/v2/hero-bg.webp 1920w" sizes="(max-width:700px) 96vh, max(100vw,133.34vh)" alt="Cocina integral de Servicloset con isla, gabinetes oscuros y madera" fetchpriority="high">
+        <picture><source media="(max-width:700px) and (max-aspect-ratio:2/3)" srcset="assets/v2/hero-bg-c1064.webp 1064w, assets/v2/hero-bg-c1459.webp 1459w" sizes="73vh"><img class="l-bg" src="assets/v2/hero-bg.webp" srcset="assets/v2/hero-bg-1400.webp 1400w, assets/v2/hero-bg.webp 1920w" sizes="(max-width:700px) 96vh, max(100vw,133.34vh)" alt="Cocina integral de Servicloset con isla, gabinetes oscuros y madera" fetchpriority="high"></picture>
         <p class="word" aria-hidden="true"><span class="word-b">Fabricamos tu</span><span class="word-a"><i style="--n:0">C</i><i style="--n:1">o</i><i style="--n:2">c</i><i style="--n:3">i</i><i style="--n:4">n</i><i style="--n:5">a</i></span></p>
-        <img class="l-fg" src="assets/v2/hero-fg.webp" srcset="assets/v2/hero-fg-1400.webp 1400w, assets/v2/hero-fg.webp 1920w" sizes="(max-width:700px) 96vh, max(100vw,133.34vh)" alt="" fetchpriority="high">
+        <picture><source media="(max-width:700px) and (max-aspect-ratio:2/3)" srcset="assets/v2/hero-fg-c1064.webp 1064w, assets/v2/hero-fg-c1459.webp 1459w" sizes="73vh"><img class="l-fg" src="assets/v2/hero-fg.webp" srcset="assets/v2/hero-fg-1400.webp 1400w, assets/v2/hero-fg.webp 1920w" sizes="(max-width:700px) 96vh, max(100vw,133.34vh)" alt="" fetchpriority="high"></picture>
       </div>
       <div class="stage stage-top" aria-hidden="true">
         <p class="word2"><span class="w2-a">A la</span><span class="w2-m"><i style="--n:0">M</i><i style="--n:1">e</i><i style="--n:2">d</i><i style="--n:3">i</i><i style="--n:4">d</i><i style="--n:5">a</i></span></p>
@@ -423,7 +429,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
       <span class="tag t-a">El diseño</span><span class="tag t-b">Así quedó</span>
       <input type="range" min="0" max="100" value="0" aria-label="Desliza para comparar El diseño y Así quedó">
     </div></div>
-    <div class="d3-foot"><div class="fan"><button type="button" class="th on" style="--k:-2" data-src="assets/asi-quedo-0-o.webp" aria-label="Así quedó, foto 1 de 5"><img src="assets/asi-quedo-0-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:-1" data-src="assets/asi-quedo-1-o.webp" aria-label="Así quedó, foto 2 de 5"><img src="assets/asi-quedo-1-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:0" data-src="assets/asi-quedo-2-o.webp" aria-label="Así quedó, foto 3 de 5"><img src="assets/asi-quedo-2-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:1" data-src="assets/asi-quedo-3-o.webp" aria-label="Así quedó, foto 4 de 5"><img src="assets/asi-quedo-3-t.webp" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:2" data-src="assets/asi-quedo-4-o.webp" aria-label="Así quedó, foto 5 de 5"><img src="assets/asi-quedo-4-t.webp" alt="" width="320" height="180" loading="lazy"></button></div><a class="btn btn-wa" href="https://wa.me/528111742691?text=Hola%2C%20quiero%20cotizar%20mi%20cocina." target="_blank" rel="noopener" data-magnet ><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.55 4.11 1.59 5.9L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.31h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.43-8.33ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.77 9.77 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.81-9.8a9.74 9.74 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.4 9.81-9.71 9.81Zm5.38-7.35c-.29-.15-1.71-.84-1.98-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.56c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.27-.2-.56-.34Z"/></svg><span>Agenda tu visita por WhatsApp</span></a></div>
+    <div class="d3-foot"><div class="fan"><button type="button" class="th on" style="--k:-2" data-src="assets/asi-quedo-0-o.webp" aria-label="Así quedó, foto 1 de 5"><img src="assets/asi-quedo-0-t.webp" srcset="assets/asi-quedo-0-xs.webp 144w, assets/asi-quedo-0-t.webp 320w" sizes="(max-width:700px) 78px, 114px" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:-1" data-src="assets/asi-quedo-1-o.webp" aria-label="Así quedó, foto 2 de 5"><img src="assets/asi-quedo-1-t.webp" srcset="assets/asi-quedo-1-xs.webp 144w, assets/asi-quedo-1-t.webp 320w" sizes="(max-width:700px) 78px, 114px" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:0" data-src="assets/asi-quedo-2-o.webp" aria-label="Así quedó, foto 3 de 5"><img src="assets/asi-quedo-2-t.webp" srcset="assets/asi-quedo-2-xs.webp 144w, assets/asi-quedo-2-t.webp 320w" sizes="(max-width:700px) 78px, 114px" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:1" data-src="assets/asi-quedo-3-o.webp" aria-label="Así quedó, foto 4 de 5"><img src="assets/asi-quedo-3-t.webp" srcset="assets/asi-quedo-3-xs.webp 144w, assets/asi-quedo-3-t.webp 320w" sizes="(max-width:700px) 78px, 114px" alt="" width="320" height="180" loading="lazy"></button><button type="button" class="th" style="--k:2" data-src="assets/asi-quedo-4-o.webp" aria-label="Así quedó, foto 5 de 5"><img src="assets/asi-quedo-4-t.webp" srcset="assets/asi-quedo-4-xs.webp 144w, assets/asi-quedo-4-t.webp 320w" sizes="(max-width:700px) 78px, 114px" alt="" width="320" height="180" loading="lazy"></button></div><a class="btn btn-wa" href="https://wa.me/528111742691?text=Hola%2C%20quiero%20cotizar%20mi%20cocina." target="_blank" rel="noopener" data-magnet ><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.55 4.11 1.59 5.9L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.31h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.43-8.33ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.77 9.77 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.81-9.8a9.74 9.74 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.4 9.81-9.71 9.81Zm5.38-7.35c-.29-.15-1.71-.84-1.98-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.56c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.27-.2-.56-.34Z"/></svg><span>Agenda tu visita por WhatsApp</span></a></div>
   </div>
 </section>
 
@@ -450,7 +456,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
     <div class="num" aria-hidden="true">
       <svg viewBox="0 72 640 326" preserveAspectRatio="xMidYMid meet">
         <defs><clipPath id="c30"><text class="n30" x="320" y="365" text-anchor="middle">30</text></clipPath></defs>
-        <g clip-path="url(#c30)"><image class="n-img" href="assets/cotiza-cocina-final-o.webp" x="-40" y="-90" width="720" height="600" preserveAspectRatio="xMidYMid slice"/></g>
+        <g clip-path="url(#c30)"><image class="n-img" data-href="assets/cotiza-cocina-final-o.webp" x="-40" y="-90" width="720" height="600" preserveAspectRatio="xMidYMid slice"/></g>
         <text class="n30 n30-line" x="320" y="365" text-anchor="middle">30</text>
       </svg>
       <span class="plus">+</span>
@@ -519,7 +525,7 @@ h2{font-size:clamp(30px,4.2vw,62px)}
 </section>
 </main>
 
-<footer class="ft"><img src="assets/logo-servicloset-azul-480.webp" alt="Servicloset &amp; Home" width="480" height="159" loading="lazy"><p>© 2026 Servicloset &amp; Home. Todos los derechos reservados.</p></footer>
+<footer class="ft"><img src="assets/logo-servicloset-azul-480.webp" srcset="assets/logo-servicloset-azul-224.webp 224w, assets/logo-servicloset-azul-340.webp 340w, assets/logo-servicloset-azul-480.webp 480w" sizes="170px" alt="Servicloset &amp; Home" width="480" height="159" loading="lazy"><p>© 2026 Servicloset &amp; Home. Todos los derechos reservados.</p></footer>
 <a class="float off" href="https://wa.me/528111742691?text=Hola%2C%20quiero%20cotizar%20mi%20cocina." target="_blank" rel="noopener" aria-label="Enviar mensaje por WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.81c0 2.08.55 4.11 1.59 5.9L.22 24l6.45-1.69a11.8 11.8 0 0 0 5.46 1.31h.01c6.51 0 11.81-5.3 11.81-11.81 0-3.16-1.23-6.13-3.43-8.33ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.83 1 1.02-3.73-.24-.38a9.77 9.77 0 0 1-1.5-5.1c0-5.4 4.4-9.8 9.81-9.8a9.74 9.74 0 0 1 6.94 2.88 9.74 9.74 0 0 1 2.87 6.94c0 5.41-4.4 9.81-9.71 9.81Zm5.38-7.35c-.29-.15-1.71-.84-1.98-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.3-.02-.46.13-.61.13-.13.29-.34.44-.51.15-.17.2-.29.3-.49.1-.2.05-.37-.03-.52-.07-.15-.65-1.57-.89-2.15-.23-.56-.47-.48-.65-.49h-.56c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.43s1.05 2.82 1.2 3.02c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.66.61.7.22 1.33.19 1.83.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.27-.2-.56-.34Z"/></svg><span>Agenda tu visita por WhatsApp</span></a>
 <div class="cursor" aria-hidden="true">+</div>
 <dialog class="lb" aria-label="Foto ampliada"><div class="lb-bg" aria-hidden="true"></div><p class="lb-n" aria-live="polite"></p><figure class="lb-stage"><img alt=""></figure><div class="lb-th"></div><button class="x" type="button" aria-label="Cerrar">×</button><button class="pv" type="button" aria-label="Foto anterior">‹</button><button class="nx" type="button" aria-label="Foto siguiente">›</button></dialog>
@@ -537,12 +543,12 @@ const weekW=$$(".weeks .w"),quoteW=$$(".quote .w"),tab=$(".tab"),prog=$(".progre
 $$(".fl").forEach(f=>f.style.setProperty("--s",f.dataset.speed));
 
 /* medidas */
-let vh=innerHeight,vw=innerWidth;
+let vh=0,vw=1,docH=1,wA=1,wB=1,proLen=1;
 const phone=matchMedia("(max-width:700px)"),pm=$(".pm",pro),pmMos=$(".pm-mos",pm),pmMorph=$(".pm-morph",pm),pmTitle=$(".pm-title",pm);let P=null;
 const proStick=$(".stick",pro),morph=$(".morph",pro),proH=$("h2",pro);let G=null;
 const rel=el=>{let x=0,y=0,n=el;while(n&&n!==proStick){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
 const measure=()=>{vh=innerHeight;vw=innerWidth;
- if(phone.matches){G=null;pro.classList.remove("zoom");
+ if(phone.matches){G=null;pro.classList.remove("zoom");proLen=Math.max(1,pro.offsetHeight-proStick.offsetHeight);
   const W=pm.clientWidth,H=pm.clientHeight,iw=H*.75,cols=$$(".col",pmMos);
   const tiles=cols.flatMap((c,ci)=>$$(".tl",c).map((el,row)=>({el,row,dir:ci?1:-1}))).filter(o=>o.el.dataset.n!=="5");
   P={W,H,x0:-(iw-W)*.56,s1:0,to:rel($('.tl[data-n="5"]',pmMos)),tiles,ty:66-pmTitle.offsetTop};P.s1=P.to.w/iw;dirty=true;return}
@@ -555,31 +561,35 @@ const measure=()=>{vh=innerHeight;vw=innerWidth;
 /* progreso de cada escena, suavizado */
 let dirty=true,manual=null,manualY=0;
 const state=new Map();
-const pinP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-vh))};
-const flowQ=el=>{const r=el.getBoundingClientRect();return clamp((vh-r.top)/(vh+r.height))};
-const near=el=>{const r=el.getBoundingClientRect();return r.top<vh*1.4&&r.bottom>-vh*.4};
+const rects=new Map(),box=el=>{let r=rects.get(el);if(!r)rects.set(el,r=el.getBoundingClientRect());return r};
+const pinP=el=>{const r=box(el);return clamp(-r.top/Math.max(1,r.height-vh))};
+const flowQ=el=>{const r=box(el);return clamp((vh-r.top)/(vh+r.height))};
+const near=el=>{const r=box(el);return r.top<vh*1.4&&r.bottom>-vh*.4};
 const smooth=(key,target,k=.12)=>{let v=state.has(key)?state.get(key):target;v+=(target-v)*(reduce?1:k);if(Math.abs(target-v)<.0004)v=target;else dirty=true;state.set(key,v);return v};
 const set=(el,n,v)=>el.style.setProperty(n,typeof v==="number"?v.toFixed(4):v);
 
 let mx=0,my=0,tmx=0,tmy=0;
 addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tmx=e.clientX/vw*2-1;tmy=e.clientY/vh*2-1;dirty=true},{passive:true});
 
-let mqX=0,mqY=0,lastY=scrollY,vel=0,visibleMq=false;
+let mqX=0,mqY=0,lastY=0,vel=0,visibleMq=false;
 new IntersectionObserver(([e])=>visibleMq=e.isIntersecting).observe($(".band"));
 
+const measured=[hero,d3,pro,ba,yrs,how,weeks,feat,offer,end,$(".quote",feat),...stackCards,...$$(".fl",yrs)];
+new ResizeObserver(()=>{docH=root.scrollHeight;wA=mqA.firstElementChild.offsetWidth||1;wB=mqB.firstElementChild.offsetWidth||1;dirty=true}).observe(document.body);
 function frame(){
+ if(dirty){rects.clear();measured.forEach(box)}
  const y=scrollY,dy=y-lastY;lastY=y;vel+=(Math.min(60,Math.abs(dy))-vel)*.08;
- if(visibleMq&&!reduce){mqX=(mqX+.7+vel*.22)%(mqA.firstElementChild.offsetWidth||1);mqY=(mqY+.45+vel*.16)%(mqB.firstElementChild.offsetWidth||1);
-   mqA.style.transform=`translate3d(${-mqX}px,0,0)`;mqB.style.transform=`translate3d(${mqY-mqB.firstElementChild.offsetWidth}px,0,0)`}
+ if(visibleMq&&!reduce){mqX=(mqX+.7+vel*.22)%wA;mqY=(mqY+.45+vel*.16)%wB;
+   mqA.style.transform=`translate3d(${-mqX}px,0,0)`;mqB.style.transform=`translate3d(${mqY-wB}px,0,0)`}
  if(dirty){dirty=false;
   mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;if(Math.abs(tmx-mx)+Math.abs(tmy-my)>.002)dirty=true;
-  set(prog,"--all",clamp(y/Math.max(1,root.scrollHeight-vh)));
+  set(prog,"--all",clamp(y/Math.max(1,docH-vh)));
   tab.classList.toggle("small",y>vh*.5);
 
   if(near(hero)){const p=smooth("hero",pinP(hero));set(hero,"--p",ease(seg(p,0,.9)));set(hero,"--r",ease(seg(p,.03,.46)));set(hero,"--out",ease(seg(p,.68,1)));set(hero,"--mx",mx);set(hero,"--my",my)}
 
   if(near(d3)){const p=smooth("d3",pinP(d3));set(d3,"--p",p);
-    set(screen,"--tilt",ease(seg(d3.getBoundingClientRect().top<0?p+.12:.12*flowQ(d3),0,.34)));
+    set(screen,"--tilt",ease(seg(box(d3).top<0?p+.12:.12*flowQ(d3),0,.34)));
     let w=ease(seg(p,.34,.78));
     if(manual!==null){if(Math.abs(y-manualY)>60)manual=null;else w=manual}
     set(screen,"--w",(w*100).toFixed(2)+"%");set(screen,"--beam",w>.005&&w<.995?1:0);
@@ -587,8 +597,8 @@ function frame(){
     if(manual===null)range.value=Math.round(w*100);
     set(fan,"--spread",ease(seg(p,.55,.9)))}
 
-  if(phone.matches&&P&&near(pro)){const top=pro.getBoundingClientRect().top,q=reduce?1:clamp(1-top/vh);
-    const p=reduce?1:smooth("pm",clamp(-top/Math.max(1,pro.offsetHeight-proStick.offsetHeight)),.2),e=ease(seg(p,.1,.72)),done=e>=.999;
+  if(phone.matches&&P&&near(pro)){const top=box(pro).top,q=reduce?1:clamp(1-top/vh);
+    const p=reduce?1:smooth("pm",clamp(-top/proLen),.2),e=ease(seg(p,.1,.72)),done=e>=.999;
     set(pm,"--in",q);set(pm,"--e",e);
     const s=1+(P.s1-1)*e;
     pmMorph.style.transform=`translate3d(${(P.x0+(P.to.x-P.x0)*e).toFixed(2)}px,${(P.to.y*e).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
@@ -599,7 +609,7 @@ function frame(){
     pmTitle.style.transform=`translate3d(0,${(P.ty*e+(1-clamp((q-.45)*1.9))*46).toFixed(2)}px,0) scale(${(1-.44*e).toFixed(4)})`;
     pmTitle.style.opacity=clamp((q-.5)*2.4).toFixed(3)}
 
-  if(phone.matches&&near(ba))set(ba,"--in",reduce?1:ease(clamp(1-ba.getBoundingClientRect().top/vh)));
+  if(phone.matches&&near(ba))set(ba,"--in",reduce?1:ease(clamp(1-box(ba).top/vh)));
 
   if(near(pro)&&G){const p=reduce?1:smooth("pro",pinP(pro),.11),e=ease(seg(p,.08,.66));set(pro,"--e",e);set(pro,"--c",reduce?1:seg(e,.3,.72));
     pro.classList.toggle("zoom",e<.999);G.mos.classList.toggle("ready",e>=.999);
@@ -614,17 +624,17 @@ function frame(){
 
   if(near(yrs)){set(yrs,"--q",smooth("yrs",flowQ(yrs)));$$(".fl",yrs).forEach((f,i)=>set(f,"--q",smooth("fl"+i,flowQ(f))))}
 
-  if(near(how)){let active=0;stackCards.forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.top<vh*.55)active=i;
-      let under=0;for(let k=i+1;k<stackCards.length;k++){under+=clamp(1-(stackCards[k].getBoundingClientRect().top-r.top-(k-i)*24)/(vh*.5))}set(c,"--under",under)});
+  if(near(how)){let active=0;stackCards.forEach((c,i)=>{const r=box(c);if(r.top<vh*.55)active=i;
+      let under=0;for(let k=i+1;k<stackCards.length;k++){under+=clamp(1-(box(stackCards[k]).top-r.top-(k-i)*24)/(vh*.5))}set(c,"--under",under)});
     ringB.textContent="0"+(active+1);set(ring,"--st",(active+1)/stackCards.length)}
 
-  if(near(weeks)){const r=weeks.getBoundingClientRect(),q=clamp((vh*.86-r.top)/(vh*.72));set(weeks,"--q",smooth("wk",q));
+  if(near(weeks)){const r=box(weeks),q=clamp((vh*.86-r.top)/(vh*.72));set(weeks,"--q",smooth("wk",q));
     weekW.forEach((w,i)=>w.classList.toggle("lit",reduce||q*1.35>(i+.5)/weekW.length))}
 
-  if(near(feat)){const r=$(".quote",feat).getBoundingClientRect(),q=clamp((vh*.88-r.top)/(vh*.55+r.height*.4));
+  if(near(feat)){const r=box($(".quote",feat)),q=clamp((vh*.88-r.top)/(vh*.55+r.height*.4));
     quoteW.forEach((w,i)=>{if(reduce||q>(i+.5)/quoteW.length)w.classList.add("lit")})}
 
-  if(near(offer)){const p=smooth("off",pinP(offer));const pre=clamp(1-offer.getBoundingClientRect().top/vh);
+  if(near(offer)){const p=smooth("off",pinP(offer));const pre=clamp(1-box(offer).top/vh);
     set(offer,"--o",ease(clamp(pre*.3+seg(p,0,.45)*.7)));set(offer,"--c",ease(seg(p,.36,.66)))}
 
   if(near(end))set(end,"--q",smooth("end",flowQ(end)));
@@ -632,9 +642,10 @@ function frame(){
  requestAnimationFrame(frame)
 }
 addEventListener("scroll",()=>dirty=true,{passive:true});
-addEventListener("resize",measure);addEventListener("load",measure);
-document.fonts&&document.fonts.ready.then(measure);
-measure();requestAnimationFrame(frame);
+const painted=fn=>requestAnimationFrame(()=>setTimeout(fn,0));
+painted(()=>{measure();lastY=scrollY;requestAnimationFrame(frame);
+ addEventListener("resize",measure);addEventListener("load",()=>painted(measure));
+ document.fonts&&document.fonts.ready.then(()=>painted(measure))});
 setInterval(()=>dirty=true,700);
 
 /* comparador 3D: tambien se puede arrastrar */
@@ -651,6 +662,12 @@ $$(".reveal,.deck").forEach(e=>io.observe(e));
 
 /* escena de celular: las fotos se cargan y decodifican antes de llegar, para que la animacion no tropiece */
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$$("img",pm).forEach(i=>{i.loading="eager";i.decode&&i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:"1200px 0px"}).observe(pm);
+
+/* fotos de mas abajo: no compiten con la portada, se piden unas pantallas antes de llegar */
+const soon=(el,fn)=>new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();fn()}},{rootMargin:"2000px 0px"}).observe(el);
+soon(ba,()=>$(".doors").classList.add("go"));
+soon(yrs,()=>{const n=$(".n-img");n.setAttribute("href",n.dataset.href)});
+soon(feat,()=>$(".video").classList.add("go"));
 
 /* video */
 const vf=$(".video iframe"),lv=()=>{if(!vf.src){vf.addEventListener("load",()=>vf.classList.add("ready"),{once:true});vf.src=vf.dataset.src}};
